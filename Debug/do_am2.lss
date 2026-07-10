@@ -1,0 +1,784 @@
+
+do_am2.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000003be  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         0000001e  00800060  000003be  00000452  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          00000005  0080007e  0080007e  00000470  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  00000470  2**0
+                  CONTENTS, READONLY
+  4 .debug_aranges 00000098  00000000  00000000  000004a0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_info   00000aea  00000000  00000000  00000538  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_abbrev 000003ef  00000000  00000000  00001022  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_line   0000038a  00000000  00000000  00001411  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_frame  00000120  00000000  00000000  0000179c  2**2
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_str    00000247  00000000  00000000  000018bc  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_loc    000002e9  00000000  00000000  00001b03  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_ranges 00000078  00000000  00000000  00001dec  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+   8:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+   c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  10:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  14:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  18:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  1c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  20:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  24:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  28:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  2c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  30:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  34:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  38:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  3c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  40:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  44:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  48:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  4c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  50:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d4 e0       	ldi	r29, 0x04	; 4
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	ee eb       	ldi	r30, 0xBE	; 190
+  68:	f3 e0       	ldi	r31, 0x03	; 3
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	ae 37       	cpi	r26, 0x7E	; 126
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+
+00000076 <__do_clear_bss>:
+  76:	20 e0       	ldi	r18, 0x00	; 0
+  78:	ae e7       	ldi	r26, 0x7E	; 126
+  7a:	b0 e0       	ldi	r27, 0x00	; 0
+  7c:	01 c0       	rjmp	.+2      	; 0x80 <.do_clear_bss_start>
+
+0000007e <.do_clear_bss_loop>:
+  7e:	1d 92       	st	X+, r1
+
+00000080 <.do_clear_bss_start>:
+  80:	a3 38       	cpi	r26, 0x83	; 131
+  82:	b2 07       	cpc	r27, r18
+  84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
+  86:	0e 94 72 00 	call	0xe4	; 0xe4 <main>
+  8a:	0c 94 dd 01 	jmp	0x3ba	; 0x3ba <_exit>
+
+0000008e <__bad_interrupt>:
+  8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000092 <LED_Init>:
+uint8_t I_RH, D_RH, I_Temp, D_Temp, Checksum;
+
+/* ================= LED FUNCTIONS ================= */
+void LED_Init(void)
+{
+    LED_DDR = 0xFF;      // C?u hình PORTD là Output
+  92:	8f ef       	ldi	r24, 0xFF	; 255
+  94:	81 bb       	out	0x11, r24	; 17
+    LED_PORT = 0xFF;     // T?t toàn b? LED ban ??u (M?c HIGH)
+  96:	82 bb       	out	0x12, r24	; 18
+  98:	08 95       	ret
+
+0000009a <DHT11_Request>:
+}
+
+/* ================= DHT11 FUNCTIONS ================= */
+void DHT11_Request(void)
+{
+    DHT11_DDR  |= (1 << DHT11_DATA);   // Output
+  9a:	d0 9a       	sbi	0x1a, 0	; 26
+    DHT11_PORT |= (1 << DHT11_DATA);   // Pull-up ON
+  9c:	d8 9a       	sbi	0x1b, 0	; 27
+
+    DHT11_PORT &= ~(1 << DHT11_DATA);  // Kéo LOW xu?ng
+  9e:	d8 98       	cbi	0x1b, 0	; 27
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  a0:	8f e3       	ldi	r24, 0x3F	; 63
+  a2:	9c e9       	ldi	r25, 0x9C	; 156
+  a4:	01 97       	sbiw	r24, 0x01	; 1
+  a6:	f1 f7       	brne	.-4      	; 0xa4 <DHT11_Request+0xa>
+  a8:	00 c0       	rjmp	.+0      	; 0xaa <DHT11_Request+0x10>
+  aa:	00 00       	nop
+    _delay_ms(20);
+
+    DHT11_PORT |= (1 << DHT11_DATA);   // Kéo HIGH lên l?i
+  ac:	d8 9a       	sbi	0x1b, 0	; 27
+  ae:	08 95       	ret
+
+000000b0 <DHT11_Response>:
+}
+
+void DHT11_Response(void)
+{
+    DHT11_DDR &= ~(1 << DHT11_DATA);   // Chuy?n thành Input
+  b0:	d0 98       	cbi	0x1a, 0	; 26
+
+    while (DHT11_PINR & (1 << DHT11_DATA));       // Ch? xu?ng m?c LOW
+  b2:	c8 99       	sbic	0x19, 0	; 25
+  b4:	fe cf       	rjmp	.-4      	; 0xb2 <DHT11_Response+0x2>
+    while (!(DHT11_PINR & (1 << DHT11_DATA)));    // Ch? lên m?c HIGH
+  b6:	c8 9b       	sbis	0x19, 0	; 25
+  b8:	fe cf       	rjmp	.-4      	; 0xb6 <DHT11_Response+0x6>
+    while (DHT11_PINR & (1 << DHT11_DATA));       // Ch? v? m?c LOW l?i
+  ba:	c8 99       	sbic	0x19, 0	; 25
+  bc:	fe cf       	rjmp	.-4      	; 0xba <DHT11_Response+0xa>
+}
+  be:	08 95       	ret
+
+000000c0 <DHT11_Read>:
+
+uint8_t DHT11_Read(void)
+{
+  c0:	98 e0       	ldi	r25, 0x08	; 8
+    uint8_t data = 0;
+  c2:	80 e0       	ldi	r24, 0x00	; 0
+
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        while (!(DHT11_PINR & (1 << DHT11_DATA))); // Ch? lên m?c HIGH
+  c4:	c8 9b       	sbis	0x19, 0	; 25
+  c6:	fe cf       	rjmp	.-4      	; 0xc4 <DHT11_Read+0x4>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  c8:	20 e5       	ldi	r18, 0x50	; 80
+  ca:	2a 95       	dec	r18
+  cc:	f1 f7       	brne	.-4      	; 0xca <DHT11_Read+0xa>
+
+        _delay_us(30);
+
+        if (DHT11_PINR & (1 << DHT11_DATA))
+  ce:	c8 9b       	sbis	0x19, 0	; 25
+  d0:	03 c0       	rjmp	.+6      	; 0xd8 <DHT11_Read+0x18>
+        {
+            data = (data << 1) | 1;
+  d2:	88 0f       	add	r24, r24
+  d4:	81 60       	ori	r24, 0x01	; 1
+  d6:	01 c0       	rjmp	.+2      	; 0xda <DHT11_Read+0x1a>
+        }
+        else
+        {
+            data = (data << 1);
+  d8:	88 0f       	add	r24, r24
+        }
+
+        while (DHT11_PINR & (1 << DHT11_DATA));    // Ch? xu?ng m?c LOW
+  da:	c8 99       	sbic	0x19, 0	; 25
+  dc:	fe cf       	rjmp	.-4      	; 0xda <DHT11_Read+0x1a>
+  de:	91 50       	subi	r25, 0x01	; 1
+
+uint8_t DHT11_Read(void)
+{
+    uint8_t data = 0;
+
+    for (uint8_t i = 0; i < 8; i++)
+  e0:	89 f7       	brne	.-30     	; 0xc4 <DHT11_Read+0x4>
+
+        while (DHT11_PINR & (1 << DHT11_DATA));    // Ch? xu?ng m?c LOW
+    }
+
+    return data;
+}
+  e2:	08 95       	ret
+
+000000e4 <main>:
+
+/* ================= MAIN PROGRAM ================= */
+int main(void)
+{
+  e4:	cf 93       	push	r28
+  e6:	df 93       	push	r29
+  e8:	00 d0       	rcall	.+0      	; 0xea <main+0x6>
+  ea:	00 d0       	rcall	.+0      	; 0xec <main+0x8>
+  ec:	00 d0       	rcall	.+0      	; 0xee <main+0xa>
+  ee:	cd b7       	in	r28, 0x3d	; 61
+  f0:	de b7       	in	r29, 0x3e	; 62
+    char buffer[6];
+
+    // Kh?i t?o các ngo?i vi
+    LED_Init();
+  f2:	0e 94 49 00 	call	0x92	; 0x92 <LED_Init>
+    LED_PORT = 0xFF;     // T?t toàn b? LED ban ??u (M?c HIGH)
+}
+
+void LED_All_On(void)
+{
+    LED_PORT = 0x00;     // Sáng h?t c? 8 LED D3-D10
+  f6:	12 ba       	out	0x12, r1	; 18
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+  f8:	2f ef       	ldi	r18, 0xFF	; 255
+  fa:	89 e6       	ldi	r24, 0x69	; 105
+  fc:	98 e1       	ldi	r25, 0x18	; 24
+  fe:	21 50       	subi	r18, 0x01	; 1
+ 100:	80 40       	sbci	r24, 0x00	; 0
+ 102:	90 40       	sbci	r25, 0x00	; 0
+ 104:	e1 f7       	brne	.-8      	; 0xfe <main+0x1a>
+ 106:	00 c0       	rjmp	.+0      	; 0x108 <main+0x24>
+ 108:	00 00       	nop
+}
+
+void LED_All_Off(void)
+{
+    LED_PORT = 0xFF;     // T?t h?t c? 8 LED D3-D10
+ 10a:	8f ef       	ldi	r24, 0xFF	; 255
+ 10c:	82 bb       	out	0x12, r24	; 18
+ 10e:	2f ef       	ldi	r18, 0xFF	; 255
+ 110:	84 e3       	ldi	r24, 0x34	; 52
+ 112:	9c e0       	ldi	r25, 0x0C	; 12
+ 114:	21 50       	subi	r18, 0x01	; 1
+ 116:	80 40       	sbci	r24, 0x00	; 0
+ 118:	90 40       	sbci	r25, 0x00	; 0
+ 11a:	e1 f7       	brne	.-8      	; 0x114 <main+0x30>
+ 11c:	00 c0       	rjmp	.+0      	; 0x11e <main+0x3a>
+ 11e:	00 00       	nop
+    LED_All_On();
+    _delay_ms(1000);
+    LED_All_Off();
+    _delay_ms(500);
+
+    LCD_Init();
+ 120:	0e 94 67 01 	call	0x2ce	; 0x2ce <LCD_Init>
+    LCD_Clear();
+ 124:	0e 94 a4 01 	call	0x348	; 0x348 <LCD_Clear>
+
+    // Hi?n th? khung ch? c? ??nh trên LCD
+    LCD_String_xy(0, 0, "Humidity:");
+ 128:	40 e6       	ldi	r20, 0x60	; 96
+ 12a:	50 e0       	ldi	r21, 0x00	; 0
+ 12c:	60 e0       	ldi	r22, 0x00	; 0
+ 12e:	80 e0       	ldi	r24, 0x00	; 0
+ 130:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+    LCD_String_xy(1, 0, "Temp:");
+ 134:	4a e6       	ldi	r20, 0x6A	; 106
+ 136:	50 e0       	ldi	r21, 0x00	; 0
+ 138:	60 e0       	ldi	r22, 0x00	; 0
+ 13a:	81 e0       	ldi	r24, 0x01	; 1
+ 13c:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+            }
+            else
+            {
+                // T? 25 ?? tr? xu?ng -> T?t s?ch toàn b? LED
+                // Nh? phân: 1111 1111 -> Hex: 0xFF
+                LED_PORT = 0xFF; 
+ 140:	ee 24       	eor	r14, r14
+ 142:	ea 94       	dec	r14
+            }
+            else if (I_Temp > 25)
+            {
+                // Trên 25 ?? -> B?t 2 ?èn (D3, D4). ?èn D5-D10 t?t.
+                // Nh? phân: 0011 1111 -> Hex: 0x3F
+                LED_PORT = 0x3F; 
+ 144:	0f 2e       	mov	r0, r31
+ 146:	ff e3       	ldi	r31, 0x3F	; 63
+ 148:	ff 2e       	mov	r15, r31
+ 14a:	f0 2d       	mov	r31, r0
+            }
+            else if (I_Temp > 30)
+            {
+                // Trên 30 ?? -> B?t 4 ?èn (D3 ??n D6). ?èn D7-D10 t?t.
+                // Nh? phân: 0000 1111 -> Hex: 0x0F
+                LED_PORT = 0x0F; 
+ 14c:	0f e0       	ldi	r16, 0x0F	; 15
+            }
+            else if (I_Temp > 35)
+            {
+                // Trên 35 ?? -> B?t 6 ?èn (D3 ??n D8). ?èn D9, D10 t?t.
+                // Nh? phân: 0000 0011 -> Hex: 0x03
+                LED_PORT = 0x03; 
+ 14e:	13 e0       	ldi	r17, 0x03	; 3
+    LCD_String_xy(1, 0, "Temp:");
+
+    while (1)
+    {
+        // G?i tín hi?u và ??c d? li?u t? c?m bi?n DHT11
+        DHT11_Request();
+ 150:	0e 94 4d 00 	call	0x9a	; 0x9a <DHT11_Request>
+        DHT11_Response();
+ 154:	0e 94 58 00 	call	0xb0	; 0xb0 <DHT11_Response>
+
+        I_RH     = DHT11_Read();
+ 158:	0e 94 60 00 	call	0xc0	; 0xc0 <DHT11_Read>
+ 15c:	80 93 81 00 	sts	0x0081, r24
+        D_RH     = DHT11_Read();
+ 160:	0e 94 60 00 	call	0xc0	; 0xc0 <DHT11_Read>
+ 164:	80 93 7f 00 	sts	0x007F, r24
+        I_Temp   = DHT11_Read();
+ 168:	0e 94 60 00 	call	0xc0	; 0xc0 <DHT11_Read>
+ 16c:	80 93 80 00 	sts	0x0080, r24
+        D_Temp   = DHT11_Read();
+ 170:	0e 94 60 00 	call	0xc0	; 0xc0 <DHT11_Read>
+ 174:	80 93 82 00 	sts	0x0082, r24
+        Checksum = DHT11_Read();
+ 178:	0e 94 60 00 	call	0xc0	; 0xc0 <DHT11_Read>
+ 17c:	80 93 7e 00 	sts	0x007E, r24
+
+        // Ki?m tra tính toàn v?n c?a d? li?u (Checksum)
+        if ((I_RH + D_RH + I_Temp + D_Temp) == Checksum)
+ 180:	20 91 81 00 	lds	r18, 0x0081
+ 184:	30 e0       	ldi	r19, 0x00	; 0
+ 186:	90 91 7f 00 	lds	r25, 0x007F
+ 18a:	a9 01       	movw	r20, r18
+ 18c:	49 0f       	add	r20, r25
+ 18e:	51 1d       	adc	r21, r1
+ 190:	90 91 80 00 	lds	r25, 0x0080
+ 194:	49 0f       	add	r20, r25
+ 196:	51 1d       	adc	r21, r1
+ 198:	90 91 82 00 	lds	r25, 0x0082
+ 19c:	49 0f       	add	r20, r25
+ 19e:	51 1d       	adc	r21, r1
+ 1a0:	90 e0       	ldi	r25, 0x00	; 0
+ 1a2:	48 17       	cp	r20, r24
+ 1a4:	59 07       	cpc	r21, r25
+ 1a6:	09 f0       	breq	.+2      	; 0x1aa <main+0xc6>
+ 1a8:	60 c0       	rjmp	.+192    	; 0x26a <main+0x186>
+    } else if (__radix < 2 || __radix > 36) {
+	*__s = 0;
+	return __s;
+    } else {
+	extern char *__itoa_ncheck (int, char *, unsigned char);
+	return __itoa_ncheck (__val, __s, __radix);
+ 1aa:	4a e0       	ldi	r20, 0x0A	; 10
+ 1ac:	be 01       	movw	r22, r28
+ 1ae:	6f 5f       	subi	r22, 0xFF	; 255
+ 1b0:	7f 4f       	sbci	r23, 0xFF	; 255
+ 1b2:	c9 01       	movw	r24, r18
+ 1b4:	0e 94 a8 01 	call	0x350	; 0x350 <__itoa_ncheck>
+        {
+            // ---- 1. Hi?n th? ?? ?m ----
+            itoa(I_RH, buffer, 10);
+            LCD_String_xy(0, 10, "   ");
+ 1b8:	40 e7       	ldi	r20, 0x70	; 112
+ 1ba:	50 e0       	ldi	r21, 0x00	; 0
+ 1bc:	6a e0       	ldi	r22, 0x0A	; 10
+ 1be:	80 e0       	ldi	r24, 0x00	; 0
+ 1c0:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+            LCD_String_xy(0, 10, buffer);
+ 1c4:	ae 01       	movw	r20, r28
+ 1c6:	4f 5f       	subi	r20, 0xFF	; 255
+ 1c8:	5f 4f       	sbci	r21, 0xFF	; 255
+ 1ca:	6a e0       	ldi	r22, 0x0A	; 10
+ 1cc:	80 e0       	ldi	r24, 0x00	; 0
+ 1ce:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+            LCD_String_xy(0, 13, "%");
+ 1d2:	44 e7       	ldi	r20, 0x74	; 116
+ 1d4:	50 e0       	ldi	r21, 0x00	; 0
+ 1d6:	6d e0       	ldi	r22, 0x0D	; 13
+ 1d8:	80 e0       	ldi	r24, 0x00	; 0
+ 1da:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+
+            // ---- 2. Hi?n th? nhi?t ?? ----
+            itoa(I_Temp, buffer, 10);
+ 1de:	80 91 80 00 	lds	r24, 0x0080
+ 1e2:	4a e0       	ldi	r20, 0x0A	; 10
+ 1e4:	be 01       	movw	r22, r28
+ 1e6:	6f 5f       	subi	r22, 0xFF	; 255
+ 1e8:	7f 4f       	sbci	r23, 0xFF	; 255
+ 1ea:	90 e0       	ldi	r25, 0x00	; 0
+ 1ec:	0e 94 a8 01 	call	0x350	; 0x350 <__itoa_ncheck>
+            LCD_String_xy(1, 6, "   ");
+ 1f0:	40 e7       	ldi	r20, 0x70	; 112
+ 1f2:	50 e0       	ldi	r21, 0x00	; 0
+ 1f4:	66 e0       	ldi	r22, 0x06	; 6
+ 1f6:	81 e0       	ldi	r24, 0x01	; 1
+ 1f8:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+            LCD_String_xy(1, 6, buffer);
+ 1fc:	ae 01       	movw	r20, r28
+ 1fe:	4f 5f       	subi	r20, 0xFF	; 255
+ 200:	5f 4f       	sbci	r21, 0xFF	; 255
+ 202:	66 e0       	ldi	r22, 0x06	; 6
+ 204:	81 e0       	ldi	r24, 0x01	; 1
+ 206:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+
+            itoa(D_Temp, buffer, 10);
+ 20a:	80 91 82 00 	lds	r24, 0x0082
+ 20e:	4a e0       	ldi	r20, 0x0A	; 10
+ 210:	be 01       	movw	r22, r28
+ 212:	6f 5f       	subi	r22, 0xFF	; 255
+ 214:	7f 4f       	sbci	r23, 0xFF	; 255
+ 216:	90 e0       	ldi	r25, 0x00	; 0
+ 218:	0e 94 a8 01 	call	0x350	; 0x350 <__itoa_ncheck>
+            LCD_String_xy(1, 8, ",");
+ 21c:	46 e7       	ldi	r20, 0x76	; 118
+ 21e:	50 e0       	ldi	r21, 0x00	; 0
+ 220:	68 e0       	ldi	r22, 0x08	; 8
+ 222:	81 e0       	ldi	r24, 0x01	; 1
+ 224:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+            LCD_String_xy(1, 9, buffer);
+ 228:	ae 01       	movw	r20, r28
+ 22a:	4f 5f       	subi	r20, 0xFF	; 255
+ 22c:	5f 4f       	sbci	r21, 0xFF	; 255
+ 22e:	69 e0       	ldi	r22, 0x09	; 9
+ 230:	81 e0       	ldi	r24, 0x01	; 1
+ 232:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+            LCD_String_xy(1, 11, "C");
+ 236:	48 e7       	ldi	r20, 0x78	; 120
+ 238:	50 e0       	ldi	r21, 0x00	; 0
+ 23a:	6b e0       	ldi	r22, 0x0B	; 11
+ 23c:	81 e0       	ldi	r24, 0x01	; 1
+ 23e:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+
+            // ---- 3. ?i?u khi?n thanh LED d?a theo các ng??ng nhi?t ?? ----
+            if (I_Temp > 40)
+ 242:	80 91 80 00 	lds	r24, 0x0080
+ 246:	89 32       	cpi	r24, 0x29	; 41
+ 248:	10 f0       	brcs	.+4      	; 0x24e <main+0x16a>
+            {
+                // Trên 40 ?? -> B?t c? 8 ?èn (D3 ??n D10)
+                // Nh? phân: 0000 0000 -> Hex: 0x00
+                LED_PORT = 0x00; 
+ 24a:	12 ba       	out	0x12, r1	; 18
+ 24c:	14 c0       	rjmp	.+40     	; 0x276 <main+0x192>
+            }
+            else if (I_Temp > 35)
+ 24e:	84 32       	cpi	r24, 0x24	; 36
+ 250:	10 f0       	brcs	.+4      	; 0x256 <main+0x172>
+            {
+                // Trên 35 ?? -> B?t 6 ?èn (D3 ??n D8). ?èn D9, D10 t?t.
+                // Nh? phân: 0000 0011 -> Hex: 0x03
+                LED_PORT = 0x03; 
+ 252:	12 bb       	out	0x12, r17	; 18
+ 254:	10 c0       	rjmp	.+32     	; 0x276 <main+0x192>
+            }
+            else if (I_Temp > 30)
+ 256:	8f 31       	cpi	r24, 0x1F	; 31
+ 258:	10 f0       	brcs	.+4      	; 0x25e <main+0x17a>
+            {
+                // Trên 30 ?? -> B?t 4 ?èn (D3 ??n D6). ?èn D7-D10 t?t.
+                // Nh? phân: 0000 1111 -> Hex: 0x0F
+                LED_PORT = 0x0F; 
+ 25a:	02 bb       	out	0x12, r16	; 18
+ 25c:	0c c0       	rjmp	.+24     	; 0x276 <main+0x192>
+            }
+            else if (I_Temp > 25)
+ 25e:	8a 31       	cpi	r24, 0x1A	; 26
+ 260:	10 f0       	brcs	.+4      	; 0x266 <main+0x182>
+            {
+                // Trên 25 ?? -> B?t 2 ?èn (D3, D4). ?èn D5-D10 t?t.
+                // Nh? phân: 0011 1111 -> Hex: 0x3F
+                LED_PORT = 0x3F; 
+ 262:	f2 ba       	out	0x12, r15	; 18
+ 264:	08 c0       	rjmp	.+16     	; 0x276 <main+0x192>
+            }
+            else
+            {
+                // T? 25 ?? tr? xu?ng -> T?t s?ch toàn b? LED
+                // Nh? phân: 1111 1111 -> Hex: 0xFF
+                LED_PORT = 0xFF; 
+ 266:	e2 ba       	out	0x12, r14	; 18
+ 268:	06 c0       	rjmp	.+12     	; 0x276 <main+0x192>
+            }
+        }
+        else
+        {
+            // Báo l?i n?u ???ng truy?n ho?c d? li?u DHT11 sai l?ch
+            LCD_String_xy(0, 10, "ERR");
+ 26a:	4a e7       	ldi	r20, 0x7A	; 122
+ 26c:	50 e0       	ldi	r21, 0x00	; 0
+ 26e:	6a e0       	ldi	r22, 0x0A	; 10
+ 270:	80 e0       	ldi	r24, 0x00	; 0
+ 272:	0e 94 8e 01 	call	0x31c	; 0x31c <LCD_String_xy>
+ 276:	2f ef       	ldi	r18, 0xFF	; 255
+ 278:	84 e3       	ldi	r24, 0x34	; 52
+ 27a:	9c e0       	ldi	r25, 0x0C	; 12
+ 27c:	21 50       	subi	r18, 0x01	; 1
+ 27e:	80 40       	sbci	r24, 0x00	; 0
+ 280:	90 40       	sbci	r25, 0x00	; 0
+ 282:	e1 f7       	brne	.-8      	; 0x27c <main+0x198>
+ 284:	00 c0       	rjmp	.+0      	; 0x286 <main+0x1a2>
+ 286:	00 00       	nop
+ 288:	63 cf       	rjmp	.-314    	; 0x150 <main+0x6c>
+
+0000028a <LCD_Command>:
+ */ 
+#include "LCD.h"
+
+void LCD_Command (char cmd)
+{
+	LCD_Data_Port = cmd;
+ 28a:	85 bb       	out	0x15, r24	; 21
+	LCD_Command_Port &= ~((1<<RS)|(1<<RW));
+ 28c:	82 b3       	in	r24, 0x12	; 18
+ 28e:	8f 79       	andi	r24, 0x9F	; 159
+ 290:	82 bb       	out	0x12, r24	; 18
+	LCD_Command_Port |= (1<<EN);
+ 292:	97 9a       	sbi	0x12, 7	; 18
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 294:	82 e0       	ldi	r24, 0x02	; 2
+ 296:	8a 95       	dec	r24
+ 298:	f1 f7       	brne	.-4      	; 0x296 <LCD_Command+0xc>
+ 29a:	00 c0       	rjmp	.+0      	; 0x29c <LCD_Command+0x12>
+	_delay_us(1);
+	LCD_Command_Port &= ~(1<<EN);
+ 29c:	97 98       	cbi	0x12, 7	; 18
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 29e:	8f e9       	ldi	r24, 0x9F	; 159
+ 2a0:	9f e0       	ldi	r25, 0x0F	; 15
+ 2a2:	01 97       	sbiw	r24, 0x01	; 1
+ 2a4:	f1 f7       	brne	.-4      	; 0x2a2 <LCD_Command+0x18>
+ 2a6:	00 c0       	rjmp	.+0      	; 0x2a8 <LCD_Command+0x1e>
+ 2a8:	00 00       	nop
+ 2aa:	08 95       	ret
+
+000002ac <LCD_Char>:
+	_delay_ms(2);
+}
+
+void LCD_Char (char data)
+{
+	LCD_Data_Port = data;
+ 2ac:	85 bb       	out	0x15, r24	; 21
+	LCD_Command_Port &= ~(1<<RW);
+ 2ae:	95 98       	cbi	0x12, 5	; 18
+	LCD_Command_Port |= (1<<RS)|(1<<EN);
+ 2b0:	82 b3       	in	r24, 0x12	; 18
+ 2b2:	80 6c       	ori	r24, 0xC0	; 192
+ 2b4:	82 bb       	out	0x12, r24	; 18
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 2b6:	82 e0       	ldi	r24, 0x02	; 2
+ 2b8:	8a 95       	dec	r24
+ 2ba:	f1 f7       	brne	.-4      	; 0x2b8 <LCD_Char+0xc>
+ 2bc:	00 c0       	rjmp	.+0      	; 0x2be <LCD_Char+0x12>
+	_delay_us(1);
+	LCD_Command_Port &= ~(1<<EN);
+ 2be:	97 98       	cbi	0x12, 7	; 18
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 2c0:	8f ec       	ldi	r24, 0xCF	; 207
+ 2c2:	97 e0       	ldi	r25, 0x07	; 7
+ 2c4:	01 97       	sbiw	r24, 0x01	; 1
+ 2c6:	f1 f7       	brne	.-4      	; 0x2c4 <LCD_Char+0x18>
+ 2c8:	00 c0       	rjmp	.+0      	; 0x2ca <LCD_Char+0x1e>
+ 2ca:	00 00       	nop
+ 2cc:	08 95       	ret
+
+000002ce <LCD_Init>:
+	_delay_ms(1);
+}
+
+void LCD_Init (void)
+{
+	LCD_Data_Dir = 0xFF;
+ 2ce:	8f ef       	ldi	r24, 0xFF	; 255
+ 2d0:	84 bb       	out	0x14, r24	; 20
+	LCD_Command_Dir |= (1<<RS)|(1<<RW)|(1<<EN);
+ 2d2:	81 b3       	in	r24, 0x11	; 17
+ 2d4:	80 6e       	ori	r24, 0xE0	; 224
+ 2d6:	81 bb       	out	0x11, r24	; 17
+ 2d8:	8f e3       	ldi	r24, 0x3F	; 63
+ 2da:	9c e9       	ldi	r25, 0x9C	; 156
+ 2dc:	01 97       	sbiw	r24, 0x01	; 1
+ 2de:	f1 f7       	brne	.-4      	; 0x2dc <LCD_Init+0xe>
+ 2e0:	00 c0       	rjmp	.+0      	; 0x2e2 <LCD_Init+0x14>
+ 2e2:	00 00       	nop
+
+	_delay_ms(20);
+	LCD_Command(0x38);   // 8-bit, 2 line
+ 2e4:	88 e3       	ldi	r24, 0x38	; 56
+ 2e6:	0e 94 45 01 	call	0x28a	; 0x28a <LCD_Command>
+	LCD_Command(0x0C);   // Display ON, Cursor OFF
+ 2ea:	8c e0       	ldi	r24, 0x0C	; 12
+ 2ec:	0e 94 45 01 	call	0x28a	; 0x28a <LCD_Command>
+	LCD_Command(0x06);   // Auto increment
+ 2f0:	86 e0       	ldi	r24, 0x06	; 6
+ 2f2:	0e 94 45 01 	call	0x28a	; 0x28a <LCD_Command>
+	LCD_Command(0x01);   // Clear
+ 2f6:	81 e0       	ldi	r24, 0x01	; 1
+ 2f8:	0e 94 45 01 	call	0x28a	; 0x28a <LCD_Command>
+ 2fc:	08 95       	ret
+
+000002fe <LCD_String>:
+}
+
+void LCD_String (char *str)
+{
+ 2fe:	cf 93       	push	r28
+ 300:	df 93       	push	r29
+ 302:	ec 01       	movw	r28, r24
+	while(*str)
+ 304:	88 81       	ld	r24, Y
+ 306:	88 23       	and	r24, r24
+ 308:	31 f0       	breq	.+12     	; 0x316 <LCD_String+0x18>
+ 30a:	21 96       	adiw	r28, 0x01	; 1
+	{
+		LCD_Char(*str++);
+ 30c:	0e 94 56 01 	call	0x2ac	; 0x2ac <LCD_Char>
+	LCD_Command(0x01);   // Clear
+}
+
+void LCD_String (char *str)
+{
+	while(*str)
+ 310:	89 91       	ld	r24, Y+
+ 312:	81 11       	cpse	r24, r1
+ 314:	fb cf       	rjmp	.-10     	; 0x30c <LCD_String+0xe>
+	{
+		LCD_Char(*str++);
+	}
+}
+ 316:	df 91       	pop	r29
+ 318:	cf 91       	pop	r28
+ 31a:	08 95       	ret
+
+0000031c <LCD_String_xy>:
+
+void LCD_String_xy (char row, char pos, char *str)
+{
+ 31c:	cf 93       	push	r28
+ 31e:	df 93       	push	r29
+ 320:	ea 01       	movw	r28, r20
+	if(row == 0)
+ 322:	81 11       	cpse	r24, r1
+ 324:	06 c0       	rjmp	.+12     	; 0x332 <LCD_String_xy+0x16>
+	LCD_Command((pos & 0x0F) | 0x80);
+ 326:	86 2f       	mov	r24, r22
+ 328:	8f 70       	andi	r24, 0x0F	; 15
+ 32a:	80 68       	ori	r24, 0x80	; 128
+ 32c:	0e 94 45 01 	call	0x28a	; 0x28a <LCD_Command>
+ 330:	05 c0       	rjmp	.+10     	; 0x33c <LCD_String_xy+0x20>
+	else
+	LCD_Command((pos & 0x0F) | 0xC0);
+ 332:	86 2f       	mov	r24, r22
+ 334:	8f 70       	andi	r24, 0x0F	; 15
+ 336:	80 6c       	ori	r24, 0xC0	; 192
+ 338:	0e 94 45 01 	call	0x28a	; 0x28a <LCD_Command>
+
+	LCD_String(str);
+ 33c:	ce 01       	movw	r24, r28
+ 33e:	0e 94 7f 01 	call	0x2fe	; 0x2fe <LCD_String>
+}
+ 342:	df 91       	pop	r29
+ 344:	cf 91       	pop	r28
+ 346:	08 95       	ret
+
+00000348 <LCD_Clear>:
+
+void LCD_Clear (void)
+{
+	LCD_Command(0x01);
+ 348:	81 e0       	ldi	r24, 0x01	; 1
+ 34a:	0e 94 45 01 	call	0x28a	; 0x28a <LCD_Command>
+ 34e:	08 95       	ret
+
+00000350 <__itoa_ncheck>:
+ 350:	bb 27       	eor	r27, r27
+ 352:	4a 30       	cpi	r20, 0x0A	; 10
+ 354:	31 f4       	brne	.+12     	; 0x362 <__itoa_ncheck+0x12>
+ 356:	99 23       	and	r25, r25
+ 358:	22 f4       	brpl	.+8      	; 0x362 <__itoa_ncheck+0x12>
+ 35a:	bd e2       	ldi	r27, 0x2D	; 45
+ 35c:	90 95       	com	r25
+ 35e:	81 95       	neg	r24
+ 360:	9f 4f       	sbci	r25, 0xFF	; 255
+ 362:	0c 94 b4 01 	jmp	0x368	; 0x368 <__utoa_common>
+
+00000366 <__utoa_ncheck>:
+ 366:	bb 27       	eor	r27, r27
+
+00000368 <__utoa_common>:
+ 368:	fb 01       	movw	r30, r22
+ 36a:	55 27       	eor	r21, r21
+ 36c:	aa 27       	eor	r26, r26
+ 36e:	88 0f       	add	r24, r24
+ 370:	99 1f       	adc	r25, r25
+ 372:	aa 1f       	adc	r26, r26
+ 374:	a4 17       	cp	r26, r20
+ 376:	10 f0       	brcs	.+4      	; 0x37c <__utoa_common+0x14>
+ 378:	a4 1b       	sub	r26, r20
+ 37a:	83 95       	inc	r24
+ 37c:	50 51       	subi	r21, 0x10	; 16
+ 37e:	b9 f7       	brne	.-18     	; 0x36e <__utoa_common+0x6>
+ 380:	a0 5d       	subi	r26, 0xD0	; 208
+ 382:	aa 33       	cpi	r26, 0x3A	; 58
+ 384:	08 f0       	brcs	.+2      	; 0x388 <__utoa_common+0x20>
+ 386:	a9 5d       	subi	r26, 0xD9	; 217
+ 388:	a1 93       	st	Z+, r26
+ 38a:	00 97       	sbiw	r24, 0x00	; 0
+ 38c:	79 f7       	brne	.-34     	; 0x36c <__utoa_common+0x4>
+ 38e:	b1 11       	cpse	r27, r1
+ 390:	b1 93       	st	Z+, r27
+ 392:	11 92       	st	Z+, r1
+ 394:	cb 01       	movw	r24, r22
+ 396:	0c 94 cd 01 	jmp	0x39a	; 0x39a <strrev>
+
+0000039a <strrev>:
+ 39a:	dc 01       	movw	r26, r24
+ 39c:	fc 01       	movw	r30, r24
+ 39e:	67 2f       	mov	r22, r23
+ 3a0:	71 91       	ld	r23, Z+
+ 3a2:	77 23       	and	r23, r23
+ 3a4:	e1 f7       	brne	.-8      	; 0x39e <strrev+0x4>
+ 3a6:	32 97       	sbiw	r30, 0x02	; 2
+ 3a8:	04 c0       	rjmp	.+8      	; 0x3b2 <strrev+0x18>
+ 3aa:	7c 91       	ld	r23, X
+ 3ac:	6d 93       	st	X+, r22
+ 3ae:	70 83       	st	Z, r23
+ 3b0:	62 91       	ld	r22, -Z
+ 3b2:	ae 17       	cp	r26, r30
+ 3b4:	bf 07       	cpc	r27, r31
+ 3b6:	c8 f3       	brcs	.-14     	; 0x3aa <strrev+0x10>
+ 3b8:	08 95       	ret
+
+000003ba <_exit>:
+ 3ba:	f8 94       	cli
+
+000003bc <__stop_program>:
+ 3bc:	ff cf       	rjmp	.-2      	; 0x3bc <__stop_program>
